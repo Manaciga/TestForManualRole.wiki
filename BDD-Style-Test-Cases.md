@@ -21,7 +21,7 @@ Given the user logs into their Gmail account
 When the user on compose mail page and enters "Subject" and "Body"
 And the user enters valid email address in "To" field
 Then the mail should be sent successfully
-Subject  |Boody
+Subject  |Body
 Incubyte |QA Test for incubyte
 
 @ccandbcc
@@ -31,7 +31,7 @@ Given the user logs into their Gmail account
 When the user on compose mail page and enters "Subject" and "Body"
 And the user enters valid email address in "To", "CC" and "BCC" field
 Then the mail should be sent successfully
-Subject  |Boody
+Subject  |Body
 Incubyte |QA Test for incubyte
 
 @multiplerecepients
@@ -41,7 +41,7 @@ Given the user logs into their Gmail account
 When the user on compose mail page and enters "Subject" and "Body"
 And the user enters valid email address in "To" field
 Then the mail should be sent successfully
-Subject  |Boody
+Subject  |Body
 Incubyte |QA Test for incubyte
 
 @attachment
@@ -51,7 +51,7 @@ Given the user logs into their Gmail account
 When the user on compose mail page and enters "Subject" and "Body"
 And the user enters valid email address in "To" field and attach a file
 Then the mail should be sent successfully
-Subject  |Boody
+Subject  |Body
 Incubyte |QA Test for incubyte
 
 @savedraft
@@ -86,5 +86,36 @@ Given the user logs in to their Gmail account
 When the user is on compose mail page and enters "Subject" and "Body"
 And the user enters invalid email address in To field
 Then the error message should be displayed to enter valid mail id
-Subject  |Boody
+Subject  |Body
 Incubyte |QA Test for incubyte
+
+@emptysubject
+Feature: Mailwithoutsubject
+Scenario: Verifying error message for without subject
+Given the user logs in to their Gmail account
+When the user is on compose mail page and enters no "Subject" and "Body"
+And the user enters valid email address in To field
+Then the error message should be displayed to add subject
+Subject  |Body
+-------- |QA Test for incubyte
+
+@emptybody
+Feature: Mailwithoutbody
+Scenario: Verifying error message for without body
+Given the user logs in to their Gmail account
+When the user is on compose mail page and enters "Subject" and no "Body"
+And the user enters valid email address in To field
+Then the error message should be displayed to add subject
+Subject  |Body
+Incubyte |------------
+
+@largeattachment
+Feature: Mailwithlargeattachment
+Scenario: Checking error message for large attachment
+Given the user logs in to their Gmail account
+When the user is on compose mail page and enters "Subject" and "Body"
+And the user enters valid email address in To field and adds large size attachment and clicks send button
+Then the error message should be displayed to add attachment with proper size
+Subject  |Body
+Incubyte |QA Test for incubyte
+
