@@ -79,4 +79,12 @@ And the user enter mail id in To field and click "Schedule sent" option
 And the user selects future date and time 
 Then the mail send should be scheduled successfully
 
-
+@invalidmailid
+Feature: Validatingemail
+Scenario: Verifying error message for invalid mail id
+Given the user logs in to their Gmail account
+When the user is on compose mail page and enters "Subject" and "Body"
+And the user enters invalid email address in To field
+Then the error message should be displayed to enter valid mail id
+Subject  |Boody
+Incubyte |QA Test for incubyte
