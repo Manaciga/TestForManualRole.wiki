@@ -69,3 +69,14 @@ Given the user logs in to their Gmail account
 When the user opens any mail listed under drafts section
 And the user enter mail id in To field and clicks send button
 The mail should be sent successfully
+
+@schedulesend
+Feature: Schedule the mail
+Scenario: Scheduling the mail to send
+Given the user logs into their Gmail account
+When the user opens any mail listed under drafts section
+And the user enter mail id in To field and click "Schedule sent" option
+And the user selects future date and time 
+Then the mail send should be scheduled successfully
+
+
