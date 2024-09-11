@@ -24,6 +24,48 @@ Then the mail should be sent successfully
 Subject  |Boody
 Incubyte |QA Test for incubyte
 
-@multiplerecipients
+@ccandbcc
 Feature: CC and BCC
 Scenario: Sending mail with CC and BCC
+Given the user logs into their Gmail account
+When the user on compose mail page and enters "Subject" and "Body"
+And the user enters valid email address in "To", "CC" and "BCC" field
+Then the mail should be sent successfully
+Subject  |Boody
+Incubyte |QA Test for incubyte
+
+@multiplerecepients
+Feature: Mail for multiple recipients
+Scenario: Sending mail to multiple recipients
+Given the user logs into their Gmail account
+When the user on compose mail page and enters "Subject" and "Body"
+And the user enters valid email address in "To" field
+Then the mail should be sent successfully
+Subject  |Boody
+Incubyte |QA Test for incubyte
+
+@attachment
+Feature: MailAttachment
+Scenario: Sending attachment with mail
+Given the user logs into their Gmail account
+When the user on compose mail page and enters "Subject" and "Body"
+And the user enters valid email address in "To" field and attach a file
+Then the mail should be sent successfully
+Subject  |Boody
+Incubyte |QA Test for incubyte
+
+@savedraft
+Feature: Draft
+Scenario: Mail getting saved under draft section
+Given the user logs into their Gmail account
+When the user on compose mail page and enters "Subject" and "Body"
+And the user clicks save draft option
+Then the mail should be saved under draft section
+
+@sendolddraft
+Feature: Send old drafted mail
+Scenario: Sending the mail listed under drafts section
+Given the user logs in to their Gmail account
+When the user opens any mail listed under drafts section
+And the user enter mail id in To field and clicks send button
+The mail should be sent successfully
